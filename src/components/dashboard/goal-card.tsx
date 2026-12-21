@@ -8,7 +8,6 @@ import { Input, Label } from "@/components/ui/field";
 import { formatMoney } from "@/lib/utils";
 import { setGoal } from "@/app/(app)/dashboard/actions";
 import type { Period } from "@/types/trade";
-
 export function GoalCard({
   period,
   label,
@@ -38,7 +37,6 @@ export function GoalCard({
       setEditing(false);
     });
   }
-
   return (
     <div className="rounded-[var(--radius-card)] border border-white/[0.06] bg-card p-5 shadow-soft">
       <div className="flex items-center justify-between gap-3">
@@ -52,7 +50,6 @@ export function GoalCard({
           <Pencil className="size-3.5" aria-hidden />
         </button>
       </div>
-
       {editing ? (
         <form action={onSubmit} className="mt-3 flex flex-col gap-3">
           <div>

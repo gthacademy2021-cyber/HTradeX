@@ -5,14 +5,11 @@ import { useState, useTransition } from "react";
 import { Copy, Pencil, Star, Trash2 } from "lucide-react";
 import { deleteTrade, duplicateTrade, toggleFavorite } from "@/app/(app)/trades/actions";
 import { cn } from "@/lib/utils";
-
 const iconBtn =
   "grid size-8 place-items-center rounded-[10px] text-muted transition-colors hover:bg-white/[0.05] hover:text-text disabled:opacity-40";
-
 export function RowActions({ id, favorite }: { id: string; favorite: boolean }) {
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
-
   if (confirming) {
     return (
       <div className="flex items-center gap-1.5">
@@ -30,7 +27,6 @@ export function RowActions({ id, favorite }: { id: string; favorite: boolean }) 
       </div>
     );
   }
-
   return (
     <div className="flex items-center justify-end gap-0.5">
       <button

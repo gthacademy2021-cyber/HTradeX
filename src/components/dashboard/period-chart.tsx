@@ -4,21 +4,17 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn, formatMoney } from "@/lib/utils";
 import type { Bucket } from "@/lib/stats";
-
 type Range = "weekly" | "monthly" | "yearly";
-
 const ranges: { id: Range; label: string }[] = [
   { id: "weekly", label: "Weekly" },
   { id: "monthly", label: "Monthly" },
   { id: "yearly", label: "Yearly" },
 ];
-
 export function PeriodChart({ data }: { data: Record<Range, Bucket[]> }) {
   const [range, setRange] = useState<Range>("monthly");
   const buckets = data[range];
   const max = Math.max(1, ...buckets.map((b) => Math.abs(b.pnl)));
   const total = buckets.reduce((acc, b) => acc + b.pnl, 0);
-
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -45,7 +41,6 @@ export function PeriodChart({ data }: { data: Record<Range, Bucket[]> }) {
           ))}
         </div>
       </div>
-
       <div className="mt-8 flex h-44 items-end gap-2 sm:gap-3" role="img" aria-label={`${range} net P&L bars`}>
         {buckets.map((b, i) => {
           const height = Math.max(3, (Math.abs(b.pnl) / max) * 100);

@@ -1,7 +1,5 @@
 import { cn } from "@/lib/utils";
-
 type Tone = "neutral" | "gold" | "success" | "danger" | "accent";
-
 const toneRing: Record<Tone, string> = {
   neutral: "",
   gold: "before:bg-gold/70",
@@ -9,20 +7,13 @@ const toneRing: Record<Tone, string> = {
   danger: "before:bg-danger/70",
   accent: "before:bg-accent/70",
 };
-
 export function StatCard({
   label,
   children,
   hint,
   tone = "neutral",
   className,
-}: {
-  label: string;
-  children: React.ReactNode;
-  hint?: string;
-  tone?: Tone;
-  className?: string;
-}) {
+}: {label: string;children: React.ReactNode;hint?: string;tone?: Tone;className?: string;}) {
   return (
     <div
       className={cn(

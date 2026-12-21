@@ -15,7 +15,6 @@ export function LogoMark({ className }: { className?: string }) {
     />
   );
 }
-
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label="HTradeX home">

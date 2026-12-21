@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { formatPct } from "@/lib/utils";
-
 export function WinRateRing({ winRate, wins, losses, breakevens }: { winRate: number; wins: number; losses: number; breakevens: number }) {
   const size = 168;
   const stroke = 12;
@@ -10,7 +9,6 @@ export function WinRateRing({ winRate, wins, losses, breakevens }: { winRate: nu
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.min(Math.max(winRate, 0), 100);
   const offset = circumference * (1 - clamped / 100);
-
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-8">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
@@ -42,7 +40,6 @@ export function WinRateRing({ winRate, wins, losses, breakevens }: { winRate: nu
           <span className="text-xs text-muted">win rate</span>
         </div>
       </div>
-
       <dl className="grid w-full grid-cols-3 gap-3 sm:w-auto sm:grid-cols-1 sm:gap-4">
         <Row term="Wins" value={wins} dot="bg-success" />
         <Row term="Losses" value={losses} dot="bg-danger" />
@@ -51,7 +48,6 @@ export function WinRateRing({ winRate, wins, losses, breakevens }: { winRate: nu
     </div>
   );
 }
-
 function Row({ term, value, dot }: { term: string; value: number; dot: string }) {
   return (
     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">

@@ -1,5 +1,4 @@
 import { signInWithGoogle } from "@/app/(auth)/actions";
-
 export function GoogleButton() {
   return (
     <form action={signInWithGoogle}>

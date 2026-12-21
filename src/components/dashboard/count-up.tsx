@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import { animate } from "framer-motion";
 import { formatMoney, formatPct, formatRatio } from "@/lib/utils";
-
 export type CountFormat = "money" | "signed-money" | "pct" | "ratio" | "int" | "signed-int";
-
 function format(value: number, kind: CountFormat) {
   switch (kind) {
     case "money":
@@ -22,11 +20,9 @@ function format(value: number, kind: CountFormat) {
       return `${value > 0 ? "+" : ""}${Math.round(value)}`;
   }
 }
-
 /** Animates a number from zero to its value once it scrolls into the page. */
 export function CountUp({ value, kind, className }: { value: number; kind: CountFormat; className?: string }) {
   const [display, setDisplay] = useState(0);
-
   useEffect(() => {
     const controls = animate(0, value, {
       duration: 0.9,
@@ -35,6 +31,5 @@ export function CountUp({ value, kind, className }: { value: number; kind: Count
     });
     return () => controls.stop();
   }, [value]);
-
   return <span className={className}>{format(display, kind)}</span>;
 }

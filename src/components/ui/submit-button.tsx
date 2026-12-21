@@ -2,7 +2,6 @@
 
 import { useFormStatus } from "react-dom";
 import { Button, type ButtonProps } from "./button";
-
 export function SubmitButton({ children, ...props }: Omit<ButtonProps, "pending" | "type">) {
   const { pending } = useFormStatus();
   return (
